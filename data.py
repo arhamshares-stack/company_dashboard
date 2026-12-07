@@ -5,10 +5,13 @@ import streamlit as st
 
 # ---------------------------------------------------------------- config
 RESULTS_SHEET_ID = "1Q1Siumntv5nBbH8D282S7Bnltl7Ys_PaScFXD_Z__KE"
-RESULTS_GID = "1366057729"
-MAPPING_SHEET_ID = "1mDjmc-Nu9ulobXqo2A9GCHP9_OcmMd9GJnm5swf9QEM"
-MAPPING_GID = "0"
+RESULTS_GID = "1378148789"
+
+MAPPING_SHEET_ID = "1pntnJ9EKu9LaO3NxH1HLldTy-FUKoNTAyP9Bf5zlNio"
+MAPPING_GID = "2065898873"
+
 CACHE_SECONDS = 600
+
 
 LEVELS = ["Sector", "Industry", "Industry Group", "Industry Sub group"]
 TEXT_COLS = ["Name", "BSE Code", "NSE Code", "Industry"]   # never converted to numbers
