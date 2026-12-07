@@ -100,11 +100,17 @@ def clean_mapping(m: pd.DataFrame) -> pd.DataFrame:
     m.columns = [" ".join(str(c).split()) for c in m.columns]
     lower = {c.lower(): c for c in m.columns}
     aliases = {
-        "Sector": ["sector", "sector name"],
-        "Industry": ["industry", "industry name"],
-        "Industry Group": ["industry group", "group name", "group"],
-        "Industry Sub group": ["industry sub group", "industry subgroup", "sub group name", "sub group"],
-    }
+    "Sector": ["sector", "sector name", "final sector"],
+    "Industry": ["industry", "industry name", "industry new name"],
+    "Industry Group": ["industry group", "group name", "group", "igroup name"],
+    "Industry Sub group": [
+        "industry sub group",
+        "industry subgroup",
+        "sub group name",
+        "sub group",
+        "isubgroup name"
+    ],
+}
     cols = {}
     for target, names in aliases.items():
         for n in names:
