@@ -29,9 +29,16 @@ def csv_url(sheet_id: str, gid: str) -> str:
     return f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={gid}"
 
 
+
 @st.cache_data(ttl=CACHE_SECONDS, show_spinner=False)
 def load_results() -> pd.DataFrame:
-    return pd.read_csv(csv_url(RESULTS_SHEET_ID, RESULTS_GID), dtype=str, keep_default_na=False)
+    return pd.read_csv(
+        csv_url(RESULTS_SHEET_ID, RESULTS_GID),
+        skiprows=1,
+        dtype=str,
+        keep_default_na=False
+    )
+
 
 
 @st.cache_data(ttl=CACHE_SECONDS, show_spinner=False)
@@ -53,8 +60,19 @@ def clean_results(df: pd.DataFrame) -> pd.DataFrame:
     df = df.replace({"": pd.NA, "None": pd.NA, "#N/A": pd.NA})
     df = df.dropna(how="all").dropna(axis=1, how="all")
 
-    rename = {c: t for c in df.columns for t in TEXT_COLS if c.lower() == t.lower()}
+    
+    rename = {}
+
+    for c in df.columns:
+        if c.strip().lower() in ["industry (bse)", "industry bse"]:
+            rename[c] = "Industry"
+        else:
+            for t in TEXT_COLS:
+                if c.strip().lower() == t.lower():
+                    rename[c] = t
+
     df = df.rename(columns=rename)
+
 
     for col in df.columns:
         s = df[col].astype("string").str.strip()
