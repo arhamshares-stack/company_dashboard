@@ -33,6 +33,9 @@ try:
 except DataError as e:
     st.error(str(e))
     st.info("Share both sheets as **Anyone with the link → Viewer**, then press ↻.")
+    if st.button("🔄 Clear cache & retry"):
+        st.cache_data.clear()
+        st.rerun()
     st.stop()
 
 nav = st.navigation(
